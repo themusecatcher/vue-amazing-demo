@@ -1,5 +1,7 @@
-// 全局样式文件 (less 和 sass 视具体情况二选一使用即可)
-
+// 全局样式文件：宿主页面基座（less 和 sass 视具体情况二选一使用即可）
+//
+// v4 组件库不再全局重置 margin / padding，样式仅作用于 va- 命名空间内的库元素；
+// 演示页依赖 h1 / h2 / p / ul 等元素默认间距归零的排版基线，故宿主入口保留统一 reset
 *,
 *::before,
 *::after {
@@ -21,17 +23,8 @@ body {
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans',
     'Helvetica Neue', sans-serif;
 }
-a {
-  // 链接色同理走主题变量，暗色下取组件库的暗色链接色，而非固定亮色蓝
-  color: var(--va-link-color, #1677ff);
-  text-decoration: none;
-  background-color: transparent;
-  outline: none;
-  cursor: pointer;
-  &:hover {
-    color: var(--va-link-color-hover, #4096ff);
-  }
-}
+// 链接基座（链接色、悬停 / 按压色、无下划线与指针）由 v4 组件库在主题作用域
+// [data-va-mode] / .va-scope 内提供，这里不再重复声明，避免覆盖库样式并保留浏览器默认焦点轮廓
 img {
   display: inline-block;
   vertical-align: bottom;

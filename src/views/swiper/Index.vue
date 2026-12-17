@@ -120,12 +120,12 @@ function onNext() {
         <a class="demo-file" href="https://swiperjs.com/demos" target="_blank">Swiper Demos</a>
       </li>
     </ul>
-    <Space class="mt30" gap="small">
+    <va-space class="mt30" gap="small">
       <h1>swiper</h1>
-      <Tag color="volcano">{{ pkg.dependencies.swiper }}</Tag>
-    </Space>
+      <va-tag color="volcano">{{ pkg.dependencies.swiper }}</va-tag>
+    </va-space>
     <h2 class="mt30 mb10">基本使用</h2>
-    <Swiper
+    <va-swiper
       :images="images"
       :height="640"
       :speed="800"
@@ -136,9 +136,9 @@ function onNext() {
       @change="onChange"
     />
     <h2 class="mt30 mb10">各种切换动画</h2>
-    <Flex :gap="48" wrap="wrap">
-      <Badge style="width: 30%" :value="effect" color="volcano" v-for="(effect, index) in effects" :key="index">
-        <Swiper
+    <va-flex :gap="48" wrap="wrap">
+      <va-badge style="width: 30%" :value="effect" color="volcano" v-for="(effect, index) in effects" :key="index">
+        <va-swiper
           style="display: inline-block"
           :images="images"
           :height="240"
@@ -149,18 +149,18 @@ function onNext() {
           }"
           :effect="effect"
         />
-      </Badge>
-    </Flex>
+      </va-badge>
+    </va-flex>
     <h2 class="mt30 mb10">自定义切换动画</h2>
-    <Flex :gap="48" wrap="wrap">
-      <Badge
+    <va-flex :gap="48" wrap="wrap">
+      <va-badge
         style="width: 30%"
         value="creative"
         color="cyan"
         v-for="(creativeEffect, index) in creativeEffects"
         :key="index"
       >
-        <Swiper
+        <va-swiper
           style="display: inline-block"
           :images="images"
           :height="240"
@@ -172,17 +172,17 @@ function onNext() {
           effect="creative"
           :creativeEffect="creativeEffect"
         />
-      </Badge>
-    </Flex>
+      </va-badge>
+    </va-flex>
     <h2 class="mt30 mb10">走马灯</h2>
-    <Swiper :images="images" mode="carousel" :height="240" :slides-per-view="3" :space-between="20" :speed="2500" />
+    <va-swiper :images="images" mode="carousel" :height="240" :slides-per-view="3" :space-between="20" :speed="2500" />
     <h2 class="mt30 mb10">信息展播</h2>
-    <Flex vertical>
-      <Space>
-        <Button type="primary" @click="onPrev">Prev</Button>
-        <Button type="primary" @click="onNext">Next</Button>
-      </Space>
-      <Swiper
+    <va-flex vertical>
+      <va-space>
+        <va-button type="primary" @click="onPrev">Prev</va-button>
+        <va-button type="primary" @click="onNext">Next</va-button>
+      </va-space>
+      <va-swiper
         :images="images"
         mode="broadcast"
         :height="280"
@@ -197,6 +197,6 @@ function onNext() {
         mousewheel
         @swiper="onBroadcastSwiper"
       />
-    </Flex>
+    </va-flex>
   </div>
 </template>

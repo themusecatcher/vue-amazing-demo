@@ -8,17 +8,17 @@ const themeStore = useThemeStore()
 <template>
   <!-- 同时验证 vue-amazing-ui 的 Provider 架构：ConfigProvider 主题 + LoadingBar/Message/Modal/Dialog/Notification -->
   <!-- abstract 显式传 true：演示站有大量 Teleport 到 body 的浮层与页面链接，只有写 <html> 才能让它们跟随主题 -->
-  <ConfigProvider :theme="themeStore.theme" :abstract="true">
-    <LoadingBarProvider>
-      <MessageProvider>
-        <ModalProvider>
-          <DialogProvider>
-            <NotificationProvider>
+  <va-config-provider :theme="themeStore.theme" :abstract="true">
+    <va-loading-bar-provider>
+      <va-message-provider>
+        <va-modal-provider>
+          <va-dialog-provider>
+            <va-notification-provider>
               <RouterView />
-            </NotificationProvider>
-          </DialogProvider>
-        </ModalProvider>
-      </MessageProvider>
-    </LoadingBarProvider>
-  </ConfigProvider>
+            </va-notification-provider>
+          </va-dialog-provider>
+        </va-modal-provider>
+      </va-message-provider>
+    </va-loading-bar-provider>
+  </va-config-provider>
 </template>

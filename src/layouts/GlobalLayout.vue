@@ -55,18 +55,18 @@ const hideBackTop = computed(() => route.meta.backTop === false)
 </script>
 
 <template>
-  <Row class="demo-row">
-    <Col class="demo-menu-col" :xs="5" :xl="4">
+  <va-row class="demo-row">
+    <va-col class="demo-menu-col" :xs="5" :xl="4">
       <div class="demo-menu-header">
         <div class="demo-menu-title-row">
           <!-- 标题即首页入口：菜单里没有首页项，靠这里回到总览页 -->
           <RouterLink class="demo-menu-title" to="/" title="返回组件总览">Vue Amazing UI</RouterLink>
-          <Tag class="demo-menu-version" size="small" color="volcano" :bordered="false">v{{ pkg.version }}</Tag>
+          <va-tag class="demo-menu-version" size="small" color="volcano" :bordered="false">v{{ pkg.version }}</va-tag>
         </div>
         <span class="demo-menu-count">共 {{ demoComponentCount }} 个组件</span>
       </div>
-      <Scrollbar class="demo-menu-scroll">
-        <Menu
+      <va-scrollbar class="demo-menu-scroll">
+        <va-menu
           class="demo-menu"
           mode="inline"
           :items="menuItems"
@@ -74,10 +74,10 @@ const hideBackTop = computed(() => route.meta.backTop === false)
           :open-keys="openKeys"
           @select="onSelect"
         />
-      </Scrollbar>
-    </Col>
-    <Col class="demo-content-col" :xs="19" :xl="20">
-      <Scrollbar ref="contentScrollRef" class="demo-content-scroll">
+      </va-scrollbar>
+    </va-col>
+    <va-col class="demo-content-col" :xs="19" :xl="20">
+      <va-scrollbar ref="contentScrollRef" class="demo-content-scroll">
         <div class="router-view">
           <RouterView v-slot="{ Component }">
             <Transition name="fade" mode="out-in">
@@ -88,21 +88,21 @@ const hideBackTop = computed(() => route.meta.backTop === false)
                   左侧菜单选择组件，进入对应演示页核验功能、样式、联动与布局；全部演示页均通过 unplugin-vue-components +
                   VueAmazingUIResolver 自动按需引入组件。
                 </p>
-                <Row :gutter="[16, 16]">
-                  <Col v-for="group in demoGroups" :key="group.title" :xs="24" :sm="12" :lg="8">
-                    <Card :title="group.title" size="small">
-                      <Space wrap>
+                <va-row :gutter="[16, 16]">
+                  <va-col v-for="group in demoGroups" :key="group.title" :xs="24" :sm="12" :lg="8">
+                    <va-card :title="group.title" size="small">
+                      <va-space wrap>
                         <RouterLink
                           v-for="component in group.components"
                           :key="component.key"
                           :to="`${basePath}/${component.key}`"
                         >
-                          <Tag>{{ component.name }}</Tag>
+                          <va-tag>{{ component.name }}</va-tag>
                         </RouterLink>
-                      </Space>
-                    </Card>
-                  </Col>
-                </Row>
+                      </va-space>
+                    </va-card>
+                  </va-col>
+                </va-row>
               </div>
             </Transition>
           </RouterView>
@@ -111,11 +111,11 @@ const hideBackTop = computed(() => route.meta.backTop === false)
                （BackTop 会自动监听最近的可滚动祖先） -->
           <ThemeModeButton />
           <ThemeColorButton />
-          <BackTop v-if="!hideBackTop" />
+          <va-back-top v-if="!hideBackTop" />
         </div>
-      </Scrollbar>
-    </Col>
-  </Row>
+      </va-scrollbar>
+    </va-col>
+  </va-row>
 </template>
 
 <style lang="less" scoped>
