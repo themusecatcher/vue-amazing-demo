@@ -21,7 +21,8 @@ export default defineConfig({
     Components({
       resolvers: [
         VueAmazingUIResolver({
-          cjs: false
+          cjs: false,
+          prefix: 'va'
         })
       ]
     })
